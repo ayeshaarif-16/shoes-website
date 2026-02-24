@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shoe Store Ecommerce</title>
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+  body { margin: 0; font-family: Arial; }
+
+  .container {
+    display: grid;
+    grid-template-areas:
+      "header header header header"
+      "sidebar main main main"
+      "sidebar main main main"
+      "footer footer footer footer";
+    grid-template-columns: 1fr 2fr 2fr 2fr;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  /* ---------------- HEADER (FULL WIDTH + LOGO) ---------------- */
+  #box-1 {
+    grid-area: header;
+    background-color: #1e3c72;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .logo img {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+  .logo h2 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: 1px;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+  }
+
+  nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  nav ul li a:hover { text-decoration: underline; }
+
+  /* ---------------- SIDEBAR ---------------- */
+  #box-2 {
+    background-color: #e67e22;
+    grid-area: sidebar;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
+
+  #box-2 img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid white;
+  }
+  h4{
+    text-align: center;
+    font-size:12px;
+  }
+
+  /* ---------------- MAIN ---------------- */
+  #box-3 {
+    background-color: #e67e22;
+    grid-area: main;
+    color: white;
+    padding: 20px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+
+  .card {
+    background: white;
+    color: black;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    transition: 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  }
+
+  .card img {
+    width: 100%;
+    height: 140px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .price {
+    font-weight: bold;
+    color: #e74c3c;
+    font-size: 18px;
+  }
+
+  /* ---------------- FOOTER WITH ICONS ---------------- */
+  #box-4 {
+    grid-area: footer;
+    background-color: #1e3c72;
+    text-align: center;
+    padding: 25px;
+    color: white;
+  }
+
+  .social-footer {
+    margin-top: 10px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .social-footer a {
+    background: rgba(255,255,255,0.15);
+    padding: 10px 15px;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    transition: 0.3s ease;
+  }
+
+  .social-footer a:hover {
+    background: rgba(255,255,255,0.35);
+  }
+
+  /* ---------------- RESPONSIVE ---------------- */
+  @media (max-width: 900px) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    nav ul { flex-direction: column; gap: 12px; }
+
+    .cards { grid-template-columns: 1fr; }
+
+    #box-1 {
+      flex-direction: column;
+      text-align: center;
+      gap: 15px;
+    }
+
+    .logo { justify-content: center; }
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div id="box-1">
+    <div class="logo">
+      <img src="logo.png" alt="Logo">
+      <h2>ShoeGalaxy</h2>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Collections</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Service</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div id="box-2">
+    <img src="jogging.png" alt="mens shoes">
+    <h4>Jogging shoes collection</h4>
+    <img src="shoes1.png" alt="shoes">
+    <h4>Leather shoes collection</h4>
+    <img src="running shoes.png" alt="shoes">
+    <h4>Running shoes collection</h4>
+    <img src="sports.png" alt="shoes">
+    <h4>Sports shoes collection</h4>
+    <img src="shoes3.png" alt="shoes">
+    <h4>Sneakers collection</h4>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div id="box-3">
+    <h2 style="text-align:center;">Latest Shoes Collection</h2>
+
+    <div class="cards">
+
+      <a class="card">
+        <img src="nike.png">
+        <h3>Nike Air Runner</h3>
+        <p>Comfortable, lightweight and stylish premium running shoes.</p>
+        <p class="price">PKR 7000</p>
+      </a>
+
+      <a class="card">
+        <img src="jordan.png">
+        <h3>Adidas Sport Pro</h3>
+        <p>High-quality training shoes for athletes & gym lovers.</p>
+        <p class="price">PKR 9500</p>
+      </a>
+
+      <a class="card">
+        <img src="puma shoes.png">
+        <h3>Puma FlexAir</h3>
+        <p>Soft breathable material with long-day comfort.</p>
+        <p class="price">PKR 8200</p>
+      </a>
+
+      <a class="card">
+        <img src="Street Classic.png">
+        <h3>Converse Street Classic</h3>
+        <p>Perfect for casual wear & everyday style.</p>
+        <p class="price">PKR 8800</p>
+      </a>
+
+      <a class="card">
+        <img src="addidas sports.png">
+        <h3>Air Jordan Retro</h3>
+        <p>Iconic premium design for sneaker lovers.</p>
+        <p class="price">PKR 14000</p>
+      </a>
+
+      <a class="card">
+        <img src="boots.png">
+        <h3>Urban Leather Boots</h3>
+        <p>Durable & stylish leather boots for all seasons.</p>
+        <p class="price">PKR 11000</p>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div id="box-4">
+    <h3>© 2025 ShoeGalaxy — All Rights Reserved</h3>
+
+    <div class="social-footer">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
